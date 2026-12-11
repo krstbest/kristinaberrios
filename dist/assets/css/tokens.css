@@ -1,33 +1,41 @@
+/* Visual direction v4: "Hybrid space interface + editorial futurism" (Dec 2026 reference). */
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
 :root {
-  --space: #070B24;
-  --band: rgba(11, 16, 51, 0.72);
-  --surface: #0E1540;
-  --line: #263066;
-  --line-soft: #1C2457;
-  --star: #EEF1FF;
-  --text-2: #C7CCEB;
-  --text-3: #A9B1DA;
-  --ion-soft: #9EA9FF;
-  --ion: #7C8CFF;
-  --accent: #5CC8FF;
-  --accent-soft: #BDE6FF;
-  --grid-dot: rgba(124, 140, 255, 0.16);
+  /* Reference palette */
+  --deep-space: #05091B;
+  --orbital-navy: #0B1640;
+  --cosmic-blue: #173A7B;
+  --signal-cyan: #36B9F5;
+  --ice: #A6DFFF;
+  --starlight: #F0F4FF;
 
-  --w1: #E0F0FF; --w2: #9DD7FF; --w3: #5AA9FF; --w4: #3A6FE6; --w5: #2F4BD0;
+  /* Roles */
+  --space: var(--deep-space);
+  --surface: rgba(11, 22, 64, 0.55);
+  --surface-strong: rgba(11, 22, 64, 0.85);
+  --line: rgba(166, 223, 255, 0.16);
+  --line-strong: rgba(166, 223, 255, 0.32);
+  --star: var(--starlight);
+  --text-2: #C3CDE8;
+  --text-3: #93A0C4;
+  --accent: var(--signal-cyan);
+  --accent-soft: var(--ice);
+  --glow: 0 0 18px rgba(54, 185, 245, 0.55);
 
-  --font-display: "Avenir Next", Avenir, "Nunito Sans", sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
 
   --container: 1240px;
   --pad-x: 32px;
-  --section-y: 112px;
-
-  --chamfer-btn: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  --chamfer-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  --chamfer-tag: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
-  --chamfer-card: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  --section-y: 120px;
+  --radius: 14px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 @media (max-width: 767px) {
-  :root { --section-y: 64px; --pad-x: 20px; }
+  :root { --section-y: 72px; --pad-x: 20px; }
 }

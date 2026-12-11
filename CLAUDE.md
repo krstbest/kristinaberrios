@@ -108,3 +108,15 @@ docs/archive/latam-build-brief-v2.md      # LATAM content, reused in June
 - The Space Summit 2027 is listed for 25–26 Feb 2027 at Sands Expo (Marina Bay Sands). Our build weekend has to fit around it; confirm before setting `EVENT_START`.
 - Still to do: OG image (`assets/img/og-en.png`, 1200×630), self-hosted fonts (Google Fonts is loaded for now), and the challenge rows.
 - APAC ecosystem research lives in Airtable: base "Space Generation APAC: ecosystem map" (internal only; nothing in it may appear on the page until confirmed in writing).
+
+## 9. Visual direction v4 (reference received 11 Dec 2026)
+
+"Hybrid space interface + editorial futurism". This replaces v2 section 3 (tokens, type, effects) where it differs. Content and copy rules are unchanged.
+
+- **Palette:** Deep Space `#05091B`, Orbital Navy `#0B1640`, Cosmic Blue `#173A7B`, Signal Cyan `#36B9F5` (accent, CTA), Ice Light `#A6DFFF`, Starlight `#F0F4FF`. See `src/assets/css/tokens.css`.
+- **Type:** Space Grotesk (headings), Inter (body), Space Mono (data and labels only). All three are OFL and self-hosted in `src/assets/fonts/`. This closes the Avenir licence item and removes the Google Fonts dependency.
+- **Shape:** rounded glass panels (14px radius, blur, thin ice border) and 6px buttons. They replace v2's chamfered clip-paths.
+- **Imagery:** procedural SVG planets in `scripts/art.mjs`: hero Earth limb with the Singapore marker, horizon glow behind the timeline, globe with rotating orbits (challenges), Earth arc (contribute), moon (register). Starfield tile, sparkles and a satellite. No photos, so nothing to license. To swap in real photography later, NASA imagery is generally public domain, but never use NASA insignia or imply endorsement.
+- **Motion:** scroll reveal, the timeline line drawing in, judging bars filling, the 90-day arc drawing, slow orbit rotation and hero parallax. Only transform and opacity are animated. Content is visible without JS, and all of it is off under `prefers-reduced-motion`. This deliberately overrides v2's "no motion" rule.
+- **Kept from v2 on purpose:** the countdown HUD (the reference has none; it is in the spec), sentence case, and the approved copy. **The reference image's text is mock copy and must not be used.** It contradicts the rules in places: "invited to an accelerator for up to 90 days" against "admitted the same day, no second selection"; "Applications open soon"; and invented challenge criteria such as cost efficiency, social impact and scalability.
+- **Known limit:** at phone width the labels on the 90-day orbit render small. The SVG has an `aria-label`, and the four benefits are listed in text beside it.
