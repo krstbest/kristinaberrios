@@ -1,0 +1,100 @@
+# Space Generation: website build brief, v3 (APAC-first pivot)
+
+Supersedes the LATAM build brief v2 (archived at `docs/archive/latam-build-brief-v2.md`). Everything in v2 still applies **unless this file changes it**: the design tokens, effects, section structure, accessibility rules and content rules stay as they were.
+
+- **Page and outreach lead:** Kristina Berrios (IMPACTA)
+- **Source of the change:** call with Sergio Argento, 11 December 2026
+- **Status:** structure approved; **content blocked** until Sergio confirms the APAC dates and details (promised 11–12 December).
+
+---
+
+## 1. What changed (decision log, 11 Dec 2026)
+
+| # | Decision | Effect on the build |
+|---|---|---|
+| D1 | **The first hackathon is Asia Pacific**, end of February 2027, anchored to the Singapore space summit (Sergio named it both "festival" and "summit"; confirm the exact event name). | The first page we ship is APAC, not LATAM. |
+| D2 | **LATAM moves to June 2027**, run during Ad Astra Frontier LATAM Week. It stays on the calendar but is not activated now. | Remove the 30–31 January Buenos Aires event from the page. LATAM content goes to the archive, to be reused in Q2. |
+| D3 | **Hosting: Spaceship** (spaceship.com, Launchpad). Deliver **simple static HTML** that can be uploaded. | Drop Astro, Vercel and the serverless function. No server-side code. |
+| D4 | Sergio and Zainab will attend in person; Sergio is negotiating with the summit for a slot in the official programme (the organisers charge for most things). | Do not show any summit association on the page until it is confirmed in writing. |
+| D5 | Kristina's parallel task: **research the APAC space ecosystem** (Singapore, Malaysia, Hong Kong, China and the wider region). Cover last year's summit speakers and attendees, possible partners and counterparts, and keep them in a basic database. | Tracked outside this repo; it feeds challenge owners, mentors and partners later. |
+
+## 2. Stack (replaces v2 section 2)
+
+| Choice | Decision | Why |
+|---|---|---|
+| Output | One `index.html` + `assets/` (CSS, JS, SVG, fonts, OG images). No build step required. | Uploadable to Spaceship as is. Anyone can edit it. |
+| Styling | Plain CSS (`tokens.css`, `site.css`), the same as v2. | Unchanged. |
+| JS | Vanilla JS, about 3 KB: countdown, mobile menu, form submit. | Unchanged scope; no framework. |
+| Copy | Keep every string in `assets/i18n/en.json` and render it at load **or** inline it with a 20-line Node script before upload. **Recommendation: inline with the script**, which avoids a flash of empty text and SEO loss, and the HTML is still the deliverable. | Keeps the v2 rule "no hard-coded copy" without a framework. |
+| Locales | **English only at launch.** Add others (e.g. Simplified Chinese, Bahasa) only if the summit or partners ask. ES/PT return with the LATAM page in June. | Three locales for a Singapore audience costs effort and adds no reach. |
+| Form backend | No serverless function is available on Spaceship, so use a **hosted form endpoint** behind one `submitRegistration()` function. Options: **Tally** (embed, fastest, the data is Tally's), **Formspree** (own HTML form, POST, free tier), or **Google Apps Script → Sheet** (data in IMPACTA's Drive, free, CORS workarounds). **Recommendation: Formspree** now, keeping our own markup and design; swap later without touching the page. | Keeps the design intact; the store can still change. |
+
+## 3. Domain: open strategic question
+
+`spacegeneration.lat` signals Latin America. Using it for a Singapore-first launch is a positioning mismatch. Options:
+
+1. **Umbrella site on a neutral domain** (e.g. a `.space`, `.org` or `.com` variant), with `/apac` now and `/latam` in June. Best long-term; needs a purchase and a naming check.
+2. **Keep `.lat` as the season site** and host APAC at `spacegeneration.lat/apac`. Zero cost, but it reads oddly to APAC partners.
+3. **Separate APAC domain.** Fragments the brand across seven regional editions.
+
+**Recommendation: option 1**, decided together with the naming-clearance item (which still blocks launch). Build all paths as relative links so the choice doesn't touch the code.
+
+## 4. Page changes against v2
+
+| v2 element | APAC version |
+|---|---|
+| Hero h1 / lead | Same message; replace the city and dates. Lead: "Prepare online, build for one weekend, every winning team enters Ad Astra Catalyst the same day." |
+| Date line | `[Dates to be confirmed], February 2027, Singapore`. **Do not ship dates until Sergio confirms.** |
+| Countdown target | One constant, `EVENT_START`, in SGT (`+08:00`). Placeholder until confirmed; hide the HUD while the value is `null`. Set the progress start to the publish date. |
+| HUD coordinates | Singapore `1.35°N 103.82°E` (replaces `34.6°S 58.4°W`). |
+| HeroPlanet ground marker | Move from Buenos Aires to Singapore on the globe: roughly mirrored to the upper-right arc. Keep the satellite track. |
+| Facts: venue | "Singapore, to be announced". If the summit slot is confirmed: "Alongside [summit name]" (only once that is confirmed in writing). |
+| Facts: teams | `[Number of teams to be confirmed]`. The "8 to 12" figure was a LATAM number. |
+| Facts: languages | "English". |
+| Timeline | December (register interest) → January–February (prepare online) → build weekend → Days 1 to 90. Dates TBC. |
+| **Challenges** | **The LATAM challenges do not transfer**: paddocks, crop-loss claims and Argentine agriculture are local. APAC needs new proposed challenges, at most two. Plausible tracks to put to Sergio: maritime and port logistics, urban heat and climate resilience, disaster response, and connectivity across archipelagos. **Ship this section only once Sergio and Ad Astra approve the tracks.** Until then, show the section heading with "Challenges will be published with participant terms." |
+| Winners, judging, contribute | Unchanged copy. Remove "Space Academy" readiness support unless it is confirmed for APAC. |
+| Privacy | Replace Argentina's Ley 25.326 with **Singapore's PDPA**, and add a consent checkbox and a short notice. The notice must name the data controller (IMPACTA or Ad Astra Lab: open). |
+| Eligibility | Minimum age and supervision rules are still open; the placeholder stays visible. |
+| Footer | Unchanged credits: IMPACTA Capital (initiator) and Ad Astra Lab (operator) only. Season line: "The 2027 season opens in Asia Pacific: seven regional editions and one Global Finale." |
+
+Content rules from v2 section 1 still apply in full: no unconfirmed names or logos (this covers the summit, Zainab and any partner found in the research), "register interest" rather than "apply", no money amounts or numbers of funded places, no implied sponsor influence or equity, and no mention of Zenbyte.
+
+## 5. File structure
+
+```
+index.html
+assets/
+  css/tokens.css  site.css
+  js/countdown.js  menu.js  register.js   # register.js holds submitRegistration()
+  i18n/en.json                            # copy source
+  img/og-en.png  favicon.svg
+  fonts/                                  # Plex Sans / Plex Mono WOFF2, Nunito Sans fallback
+scripts/inline-copy.mjs                   # optional: bakes en.json into index.html
+privacy.html                              # PDPA notice
+docs/archive/latam-build-brief-v2.md      # LATAM content, reused in June
+```
+
+## 6. Open items (replaces v2 section 9)
+
+| Item | Owner | Blocks |
+|---|---|---|
+| APAC dates, city and venue | Sergio (promised 11–12 Dec) | Hero, countdown, timeline |
+| Exact name of the anchor summit and whether the hackathon is in the official programme | Sergio | Any public reference to the summit |
+| Domain strategy (section 3) and clearance of the "Space Generation" name | Sergio / Kristina | Launch |
+| APAC challenge tracks (max two) | Sergio / Ad Astra | Challenges section |
+| Number of teams, eligibility and minimum age | Sergio | Facts, register section |
+| Form endpoint account (Formspree, Tally or Sheet) and the data controller for the PDPA notice | Kristina | Form going live |
+| Contact email | Kristina | Footer |
+| Spaceship account access and who uploads | Sergio / Kristina | Deploy |
+| Avenir Next web licence | IMPACTA | Nothing (Nunito Sans fallback) |
+
+## 7. Milestones
+
+1. **Now (no content dependency):** static scaffold, tokens, header and footer, planet SVG with the Singapore marker, countdown with a `null`-safe target, and the form wired to a test endpoint. All copy uses placeholders.
+2. **On Sergio's confirmation:** dates, venue, timeline and countdown constant.
+3. **On challenge approval:** the challenges section.
+4. Privacy notice, OG image, Lighthouse ≥ 95, and a test upload to a Spaceship preview or subdomain.
+5. Point the production domain at it only once the launch-blocking items are cleared.
+
+**Done when:** it renders correctly at 1440px and 390px from a plain file upload; the form stores a test entry; there are no console errors; Lighthouse is ≥ 95; no unconfirmed names appear anywhere.
