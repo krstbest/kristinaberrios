@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_desc}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_desc}}">
+<meta property="og:image" content="assets/img/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B24">
+<!-- @@NOINDEX@@ -->
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Nunito+Sans:opsz,wght@6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Space Generation {{tag}}, home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="14" rx="13" ry="5.5" fill="none" stroke="#5CC8FF" stroke-width="1.5" transform="rotate(-28 14 14)"/><circle cx="14" cy="14" r="5" fill="#EEF1FF"/></svg>
+      <span>Space Generation</span>
+      <span class="brand-tag">{{tag}}</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{{menu}}</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#how">{{nav_how}}</a>
+      <a href="#challenges">{{nav_ch}}</a>
+      <a href="#winners">{{nav_win}}</a>
+      <a href="#contribute">{{nav_con}}</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#register">{{reg}}</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="hero-bg" aria-hidden="true">@@HERO_SVG@@</div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="h1">{{h1}}</h1>
+          <p class="when">{{when}}</p>
+          <p class="lead">{{lead}}</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="#register">{{reg}}</a>
+            <a class="btn btn-secondary" href="#contribute">{{cta2}}</a>
+          </div>
+          <p class="note">{{note}}</p>
+        </div>
+
+        <aside class="hud" id="hud" aria-label="{{hud_title}}" data-target="@@EVENT_START@@" data-start="@@PROGRESS_START@@" data-sr-template="{{hud_sr}}">
+          <span class="br" aria-hidden="true"></span>
+          <p class="hud-title">{{hud_title}}</p>
+          <div data-live hidden>
+            <p class="hud-days" aria-hidden="true"><b data-days>0</b><span>{{hud_days}}</span></p>
+            <p class="hud-clock" aria-hidden="true" data-clock>00:00:00</p>
+            <p class="sr-only" aria-live="polite" data-sr></p>
+          </div>
+          <p class="hud-tbc" data-tbc>{{hud_tbc}}</p>
+          <div class="hud-bar" aria-hidden="true"><i data-bar></i></div>
+          <dl>
+            <div><dt>{{hud_target}}</dt><dd class="mono">{{hud_coords}}</dd></div>
+            <div><dt>{{hud_window}}</dt><dd>{{hud_windowValue}}</dd></div>
+            <div><dt>{{hud_catalyst}}</dt><dd>{{hud_catalystValue}}</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <dl class="facts">
+        <div><dt>{{f1k}}</dt><dd>{{f1v}}</dd></div>
+        <div><dt>{{f2k}}</dt><dd>{{f2v}}</dd></div>
+        <div><dt>{{f3k}}</dt><dd>{{f3v}}</dd></div>
+        <div><dt>{{f4k}}</dt><dd>{{f4v}}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="how-h">{{how_h}}</h2>
+        <p class="lead">{{how_p}}</p>
+      </div>
+      <ol class="timeline">
+        <li><time>{{s1t}}</time><h3>{{s1h}}</h3><p>{{s1p}}</p></li>
+        <li><time>{{s2t}}</time><h3>{{s2h}}</h3><p>{{s2p}}</p></li>
+        <li class="key"><time>{{s3t}}</time><h3>{{s3h}}</h3><p>{{s3p}}</p></li>
+        <li><time>{{s4t}}</time><h3>{{s4h}}</h3><p>{{s4p}}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" id="challenges" aria-labelledby="ch-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="ch-h">{{ch_h}}</h2>
+      </div>
+      <!-- Challenge rows go here once Sergio and Ad Astra approve the APAC tracks (max two). -->
+      <p class="pending">{{ch_p}}</p>
+    </div>
+  </section>
+
+  <section class="section" id="winners" aria-labelledby="w-h">
+    <div class="container split">
+      <div class="text">
+        <h2 id="w-h">{{w_h}}</h2>
+        <p class="lead">{{w_p}}</p>
+        <ul class="benefits">
+          <li><h3>{{w1h}}</h3><p>{{w1p}}</p></li>
+          <li><h3>{{w2h}}</h3><p>{{w2p}}</p></li>
+          <li><h3>{{w3h}}</h3><p>{{w3p}}</p></li>
+          <li><h3>{{w4h}}</h3><p>{{w4p}}</p></li>
+        </ul>
+        <p class="equity">{{w_eq}}</p>
+      </div>
+      <div class="art">@@ORBIT_SVG@@</div>
+    </div>
+  </section>
+
+  <section class="section band" id="judging" aria-labelledby="j-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="j-h">{{j_h}}</h2>
+        <p class="lead">{{j_p}}</p>
+      </div>
+      <p class="muted">{{j_bar}}</p>
+      <div class="weights" role="img" aria-label="{{j_bar}}: {{j1}} 30%, {{j2}} 25%, {{j3}} 20%, {{j4}} 15%, {{j5}} 10%">
+        <i style="flex:30;background:var(--w1)"></i><i style="flex:25;background:var(--w2)"></i><i style="flex:20;background:var(--w3)"></i><i style="flex:15;background:var(--w4)"></i><i style="flex:10;background:var(--w5)"></i>
+      </div>
+      <dl class="legend">
+        <div><span class="sw" style="background:var(--w1)"></span><dt>{{j1}}</dt><dd>30%</dd></div>
+        <div><span class="sw" style="background:var(--w2)"></span><dt>{{j2}}</dt><dd>25%</dd></div>
+        <div><span class="sw" style="background:var(--w3)"></span><dt>{{j3}}</dt><dd>20%</dd></div>
+        <div><span class="sw" style="background:var(--w4)"></span><dt>{{j4}}</dt><dd>15%</dd></div>
+        <div><span class="sw" style="background:var(--w5)"></span><dt>{{j5}}</dt><dd>10%</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="contribute" aria-labelledby="k-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="k-h">{{k_h}}</h2>
+        <p class="lead">{{k_p}}</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h20v13H12l-5 4v-4H4z"/></svg>
+          <h3>{{k1h}}</h3><p>{{k1p}}</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4v20M8 24h12M5 8h18M5 8l-3 7a3 3 0 0 0 6 0zM23 8l-3 7a3 3 0 0 0 6 0z"/></svg>
+          <h3>{{k2h}}</h3><p>{{k2p}}</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="5.5"/><circle cx="14" cy="14" r="1.5" fill="currentColor"/></svg>
+          <h3>{{k3h}}</h3><p>{{k3p}}</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="14" r="6.5"/><circle cx="18" cy="14" r="6.5"/></svg>
+          <h3>{{k4h}}</h3><p>{{k4p}}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band register" id="register" aria-labelledby="r-h">
+    <svg class="register-arcs" viewBox="0 0 820 820" aria-hidden="true"><circle cx="410" cy="410" r="400" fill="none" stroke="#7C8CFF" stroke-opacity=".25"/><circle cx="410" cy="410" r="300" fill="none" stroke="#5CC8FF" stroke-opacity=".18" stroke-dasharray="4 8"/></svg>
+    <div class="container split">
+      <div class="text">
+        <h2 id="r-h">{{r_h}}</h2>
+        <p class="lead">{{r_p}}</p>
+        <p class="placeholder">{{r_elig}}</p>
+      </div>
+      <form class="form" id="register-form" novalidate data-endpoint="@@FORM_ENDPOINT@@" data-ok="{{f_ok}}" data-err="{{f_err}}" data-sending="{{f_sending}}">
+        <div class="field">
+          <label for="name">{{l_name}}</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+          <span class="err" id="name-err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="email">{{l_email}}</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+          <span class="err" id="email-err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="country">{{l_country}}</label>
+          <input id="country" name="country" type="text" autocomplete="country-name" required aria-describedby="country-err">
+          <span class="err" id="country-err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="role">{{l_role}}</label>
+          <select id="role" name="role" required aria-describedby="role-err">
+            <option value="">{{l_choose}}</option>
+            <option value="builder">{{o1}}</option>
+            <option value="mentor">{{o2}}</option>
+            <option value="judge">{{o3}}</option>
+            <option value="partner">{{o4}}</option>
+          </select>
+          <span class="err" id="role-err" aria-live="polite"></span>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field">
+          <label class="check"><input id="consent" name="consent" type="checkbox" required aria-describedby="consent-err"><span>{{l_consent}} <a href="privacy.html">{{l_privacy}}</a>.</span></label>
+          <span class="err" id="consent-err" aria-live="polite"></span>
+        </div>
+        <button class="btn btn-primary" type="submit">{{reg}}</button>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="brand"><span>Space Generation</span></p>
+      <p style="margin-top:12px;max-width:420px">{{ft_p}}</p>
+    </div>
+    <dl>
+      <div><dt>{{ft_init}}</dt><dd>IMPACTA Capital</dd></div>
+      <div><dt>{{ft_op}}</dt><dd>Ad Astra Lab</dd></div>
+      <div><dt>{{ft_contact}}</dt><dd class="placeholder">{{ft_email}}</dd></div>
+      <div><dd style="margin:0"><a href="privacy.html">{{ft_privacy}}</a></dd></div>
+    </dl>
+  </div>
+</footer>
+
+<script src="assets/js/countdown.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -98,3 +98,13 @@ docs/archive/latam-build-brief-v2.md      # LATAM content, reused in June
 5. Point the production domain at it only once the launch-blocking items are cleared.
 
 **Done when:** it renders correctly at 1440px and 390px from a plain file upload; the form stores a test entry; there are no console errors; Lighthouse is ≥ 95; no unconfirmed names appear anywhere.
+
+## 8. Working with the build (added 11 Dec 2026)
+
+- Source: `src/index.template.html` (markup with `{{copy_key}}` slots), `src/i18n/en.json` (all copy), `src/assets/` (CSS, JS, favicon).
+- Build: `node scripts/build.mjs` (preview, `noindex`) or `node scripts/build.mjs --prod`. Output: `dist/`. Upload the **contents** of `dist/` to Spaceship.
+- When Sergio confirms, change the three constants at the top of `scripts/build.mjs`: `EVENT_START` (SGT, e.g. `2027-02-27T09:00:00+08:00`), `PROGRESS_START` (the publish date) and `FORM_ENDPOINT` (Formspree URL). With no endpoint, the form runs in preview mode and sends nothing.
+- Then replace the `[bracketed]` placeholders in `en.json`. The build fails if the template uses a key that is missing from the JSON.
+- The Space Summit 2027 is listed for 25–26 Feb 2027 at Sands Expo (Marina Bay Sands). Our build weekend has to fit around it; confirm before setting `EVENT_START`.
+- Still to do: OG image (`assets/img/og-en.png`, 1200×630), self-hosted fonts (Google Fonts is loaded for now), and the challenge rows.
+- APAC ecosystem research lives in Airtable: base "Space Generation APAC: ecosystem map" (internal only; nothing in it may appear on the page until confirmed in writing).

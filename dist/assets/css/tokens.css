@@ -1,0 +1,33 @@
+:root {
+  --space: #070B24;
+  --band: rgba(11, 16, 51, 0.72);
+  --surface: #0E1540;
+  --line: #263066;
+  --line-soft: #1C2457;
+  --star: #EEF1FF;
+  --text-2: #C7CCEB;
+  --text-3: #A9B1DA;
+  --ion-soft: #9EA9FF;
+  --ion: #7C8CFF;
+  --accent: #5CC8FF;
+  --accent-soft: #BDE6FF;
+  --grid-dot: rgba(124, 140, 255, 0.16);
+
+  --w1: #E0F0FF; --w2: #9DD7FF; --w3: #5AA9FF; --w4: #3A6FE6; --w5: #2F4BD0;
+
+  --font-display: "Avenir Next", Avenir, "Nunito Sans", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --container: 1240px;
+  --pad-x: 32px;
+  --section-y: 112px;
+
+  --chamfer-btn: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  --chamfer-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --chamfer-tag: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  --chamfer-card: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+@media (max-width: 767px) {
+  :root { --section-y: 64px; --pad-x: 20px; }
+}
