@@ -102,8 +102,10 @@ const contribArc = () => svg('0 0 700 420', planet({ id: 'ca', cx: 760, cy: -260
 const moon = () => svg('0 0 640 640', `${stars(30, 640, 640, 77)}${sparkle(120, 110, 11, .8)}${planet({ id: 'mo', kind: 'moon', cx: 400, cy: 330, r: 290, seed: 5 })}`, 'aria-hidden="true"');
 const starTile = () => svg('0 0 1200 1200', stars(200, 1200, 1200, 99, { min: .35, max: 1.1 }));
 
+const logoFull = readFileSync(join(src, 'brand/logo-full.svg'), 'utf8').trim().replace('<svg ', '<svg focusable="false" ');
 const tpl = readFileSync(join(src, 'index.template.html'), 'utf8');
 const html = render(tpl)
+  .replaceAll('@@LOGO_FULL@@', logoFull)
   .replace('@@HERO_SVG@@', hero())
   .replace('@@HORIZON_SVG@@', horizon())
   .replace('@@GLOBE_SVG@@', globe())

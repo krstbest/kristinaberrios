@@ -53,6 +53,11 @@ p { margin: 0; }
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(5, 9, 27, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; gap: 28px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--star); text-decoration: none; font: 500 18px/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; }
+.logo { display: block; color: var(--starlight); }
+.logo svg { height: 42px; width: auto; }
+.footer-brand .logo svg { height: 56px; }
+@media (max-width: 480px) { .logo svg { height: 36px; } }
+.footer-grid dd:only-child { margin: 0; }
 .brand-tag { font: 600 italic 13px/1 var(--font-display); color: var(--deep-space); background: var(--starlight); padding: 4px 8px 4px 10px; transform: skewX(-12deg); }
 .nav { display: flex; gap: 30px; margin-left: auto; }
 .nav a { color: var(--text-2); text-decoration: none; font-size: 14px; padding: 12px 0; position: relative; }
